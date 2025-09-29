@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+    <title>LearnSmart - Academic Excellence with Expert Tutors</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS - Animate On Scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1E3A8A', // Dark Blue
+                        secondary: '#FBBF24', // Amber
+                        secondaryHover: '#F59E0B',
+                        background: '#F3F4F6', // Light Gray
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'opensans': ['Open Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style id="app-style">
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+            max-width: 100%;
+            width: 100%;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar-fixed {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Floating icons animation */
+        .floating-icon {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .floating-icon-delay-1 {
+            animation-delay: 0.5s;
+        }
+        
+        .floating-icon-delay-2 {
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        /* Testimonial carousel */
+        .testimonial-container {
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .testimonial-slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        /* FAQ accordion */
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Prevent horizontal scrolling */
+        .container {
+            max-width: 100%;
+        }
+        
+        section {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body class="bg-background">
+    <!-- Header / Navigation -->
+    <header id="navbar" class="fixed w-full top-0 left-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4">
+            <nav class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="javascript:void(0)" class="text-2xl font-bold text-primary font-poppins">
+                       <span class="text-secondary">Learn</span>
+                       <span class="text-green-500">Smart</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <ul class="flex space-x-6">
+                        <li><a href="#home" class="text-gray-800 hover:text-primary font-medium transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-800 hover:text-primary font-medium transition-colors">About</a></li>
+                        <li><a href="#courses" class="text-gray-800 hover:text-primary font-medium transition-colors">Courses</a></li>
+                        <li><a href="#features" class="text-gray-800 hover:text-primary font-medium transition-colors">Features</a></li>
+                        <li><a href="#testimonials" class="text-gray-800 hover:text-primary font-medium transition-colors">Testimonials</a></li>
+                        <li><a href="#teachers" class="text-gray-800 hover:text-primary font-medium transition-colors">Teachers</a></li>
+                        <li><a href="#pricing" class="text-gray-800 hover:text-primary font-medium transition-colors">Pricing</a></li>
+                        <li><a href="#contact" class="text-gray-800 hover:text-primary font-medium transition-colors">Contact</a></li>
+                    </ul>
+                    <div class="flex space-x-4">
+                        <a href="#enrollment" class="bg-secondary hover:bg-secondaryHover text-white px-6 py-2 rounded-md transition-colors font-medium">Enroll Now</a>
+                        <a href="#enrollment" class="bg-white text-primary border border-primary px-5 py-2 rounded-md hover:bg-gray-100 transition-colors font-medium">Book Free Trial</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="lg:hidden">
+                    <button id="menu-toggle" class="text-gray-800 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white py-4 px-4 mt-2 rounded-lg shadow-lg absolute left-4 right-4">
+                <ul class="space-y-3">
+                    <li><a href="#home" class="block text-gray-800 hover:text-primary font-medium transition-colors">Home</a></li>
+                    <li><a href="#about" class="block text-gray-800 hover:text-primary font-medium transition-colors">About</a></li>
+                    <li><a href="#courses" class="block text-gray-800 hover:text-primary font-medium transition-colors">Courses</a></li>
+                    <li><a href="#features" class="block text-gray-800 hover:text-primary font-medium transition-colors">Features</a></li>
+                    <li><a href="#testimonials" class="block text-gray-800 hover:text-primary font-medium transition-colors">Testimonials</a></li>
+                    <li><a href="#teachers" class="block text-gray-800 hover:text-primary font-medium transition-colors">Teachers</a></li>
+                    <li><a href="#pricing" class="block text-gray-800 hover:text-primary font-medium transition-colors">Pricing</a></li>
+                    <li><a href="#contact" class="block text-gray-800 hover:text-primary font-medium transition-colors">Contact</a></li>
+                </ul>
+                <div class="mt-4 flex flex-col space-y-3">
+                    <a href="#enrollment" class="bg-secondary hover:bg-secondaryHover text-white px-6 py-2 rounded-md transition-colors font-medium text-center">Enroll Now</a>
+                    <a href="#enrollment" class="bg-white text-primary border border-primary px-5 py-2 rounded-md hover:bg-gray-100 transition-colors font-medium text-center">Book Free Trial</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-16 bg-gradient-to-r from-gray-900 to-primary">
+        <!-- Background image -->
+        <div class="absolute inset-0 w-full h-full bg-cover bg-center opacity-30" style="background-image: url('https://cdn.pixabay.com/photo/2020/02/03/00/12/school-4814895_1280.jpg');"></div>
+        
+        <div class="container mx-auto px-4 z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="text-white" data-aos="fade-right">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">Achieve Academic Excellence with Expert Tutors</h1>
+                    <p class="text-xl md:text-2xl mb-8 text-gray-200">Personalized coaching for Grades 6 to 12 & Competitive Exams</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#enrollment" class="bg-secondary hover:bg-secondaryHover text-white px-8 py-3 rounded-md transition-colors font-medium text-lg">Book Free Trial</a>
+                        <a href="#about" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-md hover:bg-white hover:text-primary transition-colors font-medium text-lg">Learn More</a>
+                    </div>
+                    <div class="mt-8 flex space-x-8">
+                        <div class="flex items-center">
+                            <i class="fas fa-user-graduate text-secondary text-2xl mr-2"></i>
+                            <span class="text-lg">1000+ Enrollments</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-calendar-check text-secondary text-2xl mr-2"></i>
+                            <span class="text-lg">10+ Years of Experience</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden lg:block relative" data-aos="fade-left">
+                    <!-- Floating icons -->
+                    <div class="absolute -top-10 left-20 text-4xl text-yellow-300 floating-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="absolute top-1/3 -left-10 text-3xl text-blue-300 floating-icon floating-icon-delay-1">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="absolute bottom-10 right-10 text-4xl text-green-300 floating-icon floating-icon-delay-2">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <img src="https://cdn.pixabay.com/photo/2018/03/27/21/43/startup-3267505_1280.jpg" alt="Students learning" class="rounded-lg shadow-xl max-w-lg mx-auto" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- About Section -->
+<section id="about" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-primary">About LearnSmart</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <div data-aos="fade-left">
+                <h3 class="text-2xl font-semibold mb-4 text-green-500">Our Mission</h3>
+                <p class="mb-6 text-lg">At LearnSmart, we're dedicated to empowering students to reach their full academic potential through personalized, engaging education. We believe every student deserves access to quality education tailored to their unique learning style.</p>
+                
+                <h3 class="text-2xl font-semibold mb-4 text-green-500">Our Teaching Approach</h3>
+                <p class="mb-6 text-lg">We combine traditional teaching methods with modern technology to create an interactive learning environment. Our small batch classes ensure individualized attention, and our expert tutors use practical examples to make complex concepts easy to understand.</p>
+                
+                <h3 class="text-2xl font-semibold mb-4 text-green-500">What Sets Us Apart</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="bg-green-100 rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                <i class="fas fa-user-check text-green-500"></i>
+                            </div>
+                            <span class="font-medium text-green-800">Personalized learning plans for every student</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="bg-green-100 rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                <i class="fas fa-chart-line text-green-500"></i>
+                            </div>
+                            <span class="font-medium text-green-800">Dedicated mentors who monitor progress closely</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="bg-green-100 rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                <i class="fas fa-clipboard-check text-green-500"></i>
+                            </div>
+                            <span class="font-medium text-green-800">Regular assessments and parent feedback</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="bg-green-100 rounded-full w-8 h-8 flex items-center justify-center mr-3">
+                                <i class="fas fa-lightbulb text-green-500"></i>
+                            </div>
+                            <span class="font-medium text-green-800">Focus on conceptual understanding, not just rote learning</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+                <div class="bg-white rounded-lg p-6 shadow-lg text-center" data-aos="fade-up">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chalkboard-teacher text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-primary mb-2">10+</h3>
+                    <p class="text-gray-600">Experienced Tutors</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-lg text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-graduate text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-primary mb-2">1000+</h3>
+                    <p class="text-gray-600">Enrollments</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 shadow-lg text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-primary mb-2">90%</h3>
+                    <p class="text-gray-600">Success Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6 text-primary">Our Courses</h2>
+            <p class="text-center text-lg mb-12 max-w-3xl mx-auto">We offer comprehensive coaching for various subjects tailored for students from grades 6 to 12, as well as specialized preparation for competitive examinations.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Mathematics -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg transform transition-transform duration-300 hover:-translate-y-2" data-aos="fade-up">
+                    <div class="p-6 bg-primary text-center">
+                        <i class="fas fa-calculator text-5xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-primary">Mathematics</h3>
+                        <p class="text-gray-600 mb-4">Master algebra, geometry, calculus, and more with our comprehensive math curriculum tailored for all levels.</p>
+                        <div class="flex justify-between">
+                            <a href="#enrollment" class="bg-secondary hover:bg-secondaryHover text-white px-4 py-1 rounded transition-colors">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Science -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg transform transition-transform duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-6 bg-primary text-center">
+                        <i class="fas fa-flask text-5xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-primary">Science</h3>
+                        <p class="text-gray-600 mb-4">Explore the wonders of science through our engaging curriculum covering biology, general science, and environmental studies.</p>
+                        <div class="flex justify-between">
+                            <a href="#enrollment" class="bg-secondary hover:bg-secondaryHover text-white px-4 py-1 rounded transition-colors">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- English -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg transform transition-transform duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-6 bg-primary text-center">
+                        <i class="fas fa-book text-5xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-primary">English</h3>
+                        <p class="text-gray-600 mb-4">Develop strong communication skills with our English language and literature classes for all grade levels.</p>
+                        <div class="flex justify-between">
+                            <a href="#enrollment" class="bg-secondary hover:bg-secondaryHover text-white px-4 py-1 rounded transition-colors">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Physics -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg transform transition-transform duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                    <div class="p-6 bg-primary text-center">
+                        <i class="fas fa-atom text-5xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-primary">Physics</h3>
+                        <p class="text-gray-600 mb-4">Understand the fundamental laws of the universe with our physics courses designed for high school students.</p>
+                        <div class="flex justify-between">
+                            <a href="#enrollment" class="bg-secondary hover:bg-secondaryHover text-white px-4 py-1 rounded transition-colors">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chemistry -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg transform transition-transform duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-delay="400">
+                    <div class="p-6 bg-primary text-center">
+                        <i class="fas fa-vial text-5xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-primary">Chemistry</h3>
+                        <p class="text-gray-600 mb-4">Master chemical principles and reactions with our interactive and comprehensive chemistry curriculum.</p>
+                        <div class="flex justify-between">
+                            <a href="#enrollment" class="bg-secondary hover:bg-secondaryHover text-white px-4 py-1 rounded transition-colors">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Competitive Exams -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg transform transition-transform duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-delay="500">
+                    <div class="p-6 bg-primary text-center">
+                        <i class="fas fa-trophy text-5xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 text-primary">Competitive Exams</h3>
+                        <p class="text-gray-600 mb-4">Specialized coaching for entrance exams like SAT, ACT, and other standardized tests with proven strategies.</p>
+                        <div class="flex justify-between">
+                            <a href="#enrollment" class="bg-secondary hover:bg-secondaryHover text-white px-4 py-1 rounded transition-colors">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6 text-primary">Our Features</h2>
+            <p class="text-center text-lg mb-12 max-w-3xl mx-auto">What makes LearnSmart the perfect choice for your educational journey? Discover our unique approach to learning.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                        <i class="fas fa-user-friends text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-primary">Small Batch Classes</h3>
+                    <p class="text-gray-600">Limited students per batch ensuring personalized attention and interactive learning for every student.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                        <i class="fas fa-chalkboard-teacher text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-primary">Experienced Tutors</h3>
+                    <p class="text-gray-600">Learn from qualified educators with years of teaching experience and deep subject knowledge.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                        <i class="fas fa-laptop text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-primary">Interactive Teaching</h3>
+                    <p class="text-gray-600">Engaging teaching methods using digital tools, visual aids, and interactive sessions to enhance understanding.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="bg-white p-6 rounded-lg shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mb-4">
+                        <i class="fas fa-globe text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-primary">Online & Offline Modes</h3>
+                    <p class="text-gray-600">Flexibility to choose between in-person classes or virtual sessions as per your convenience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachers Section -->
+    <section id="teachers" class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6 text-primary">Our Expert Teachers</h2>
+            <p class="text-center text-lg mb-12 max-w-3xl mx-auto">Meet our team of dedicated educators who are passionate about bringing out the best in every student.</p>
+            
+            <div class="relative">
+                <div class="teacher-slider flex flex-nowrap overflow-x-auto space-x-6 pb-4">
+                    <!-- Teacher 1 -->
+                    <div class="teacher-card flex-none w-full md:w-1/2 lg:w-1/3" data-aos="fade-up">
+                        <div class="bg-white rounded-lg overflow-hidden shadow-lg group">
+                            <div class="relative">
+                                <div class="absolute inset-0 bg-primary bg-opacity-80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                                    <div class="text-center p-4">
+                                        <p class="text-white mb-4">Email: sharma@learnsmart.edu</p>
+                                        <a href="#enrollment" class="bg-secondary hover:bg-secondaryHover text-white px-4 py-2 rounded-md transition-colors inline-block">Book a Trial Class</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-primary">Dr. Aisha Sharma</h3>
+                                <p class="text-gray-600 mb-2">Ph.D. Mathematics, 12 years exp.</p>
+                                <p class="text-gray-500">Specializes in advanced calculus and competitive exam preparation with a student-friendly approach.</p>
+                                <div class="flex mt-4 space-x-3">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Teacher 2 -->
+                    <div class="teacher-card flex-none w-full md:w-1/2 lg:w-1/3" data-aos="fade-up" data-aos-delay="100">
+                        <div class="bg-white rounded-lg overflow-hidden shadow-lg group">
+                            <div class="relative">
+                                <div class="absolute inset-0 bg-primary bg-opacity-80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                                    <div class="text-center p-4">
+                                        <p class="text-white mb-4">Email: johnson@learnsmart.edu</p>
+                                        <a href="#enrollment" class="bg-secondary hover:bg-secondaryHover text-white px-4 py-2 rounded-md transition-colors inline-block">Book a Trial Class</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-primary">Ms. Emily Johnson</h3>
+                                <p class="text-gray-600 mb-2">M.Sc. Chemistry, 8 years exp.</p>
+                                <p class="text-gray-500">Makes chemistry fun through practical experiments and real-world applications of chemical concepts.</p>
+                                <div class="flex mt-4 space-x-3">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Teacher 3 -->
+                    <div class="teacher-card flex-none w-full md:w-1/2 lg:w-1/3" data-aos="fade-up" data-aos-delay="200">
+                        <div class="bg-white rounded-lg overflow-hidden shadow-lg group">
+                            <div class="relative">
+                                <div class="absolute inset-0 bg-primary bg-opacity-80 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                                    <div class="text-center p-4">
+                                        <p class="text-white mb-4">Email: patel@learnsmart.edu</p>
+                                        <a href="#enrollment" class="bg-secondary hover:bg-secondaryHover text-white px-4 py-2 rounded-md transition-colors inline-block">Book a Trial Class</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-primary">Mr. Raj Patel</h3>
+                                <p class="text-gray-600 mb-2">M.Tech Physics, 10 years exp.</p>
+                                <p class="text-gray-500">Expert in simplifying complex physics concepts using innovative teaching techniques and demonstrations.</p>
+                                <div class="flex mt-4 space-x-3">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-primary">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6 text-white">What Our Students Say</h2>
+            <p class="text-center text-lg mb-12 max-w-3xl mx-auto text-gray-200">Hear from our students and parents about their experience with LearnSmart.</p>
+            
+            <div class="testimonial-container">
+                <div class="testimonial-slider">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-item flex-none w-full md:w-1/2 lg:w-1/3 px-4">
+                        <div class="bg-white rounded-lg p-6 shadow-lg" data-aos="fade-up">
+                            <div class="flex items-center mb-4">
+                                <div class="text-yellow-400 text-lg">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4 italic">"LearnSmart helped my daughter score 95% in Math! The tutors here are amazing and the personalized attention has made all the difference in her performance."</p>
+                            <div class="flex items-center">
+                                <div class="ml-4">
+                                    <h4 class="font-medium">Mr. Verma</h4>
+                                    <p class="text-gray-500 text-sm">Parent of Anjali, Grade 10</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-item flex-none w-full md:w-1/2 lg:w-1/3 px-4">
+                        <div class="bg-white rounded-lg p-6 shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                            <div class="flex items-center mb-4">
+                                <div class="text-yellow-400 text-lg">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4 italic">"I struggled with physics concepts for years until I joined LearnSmart. Dr. Patel's teaching methods made complex theories easy to understand. I'm now confident in my abilities!"</p>
+                            <div class="flex items-center">
+                                <div class="ml-4">
+                                    <h4 class="font-medium">Priya Sharma</h4>
+                                    <p class="text-gray-500 text-sm">Grade 12 Student</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-item flex-none w-full md:w-1/2 lg:w-1/3 px-4">
+                        <div class="bg-white rounded-lg p-6 shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                            <div class="flex items-center mb-4">
+                                <div class="text-yellow-400 text-lg">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4 italic">"The SAT prep course at LearnSmart was excellent! The strategies they taught helped me improve my score by 200 points. Highly recommend their competitive exam courses."</p>
+                            <div class="flex items-center">
+                                <div class="ml-4">
+                                    <h4 class="font-medium">Michael Lee</h4>
+                                    <p class="text-gray-500 text-sm">College Aspirant</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 4 -->
+                    <div class="testimonial-item flex-none w-full md:w-1/2 lg:w-1/3 px-4">
+                        <div class="bg-white rounded-lg p-6 shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                            <div class="flex items-center mb-4">
+                                <div class="text-yellow-400 text-lg">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 mb-4 italic">"The online classes at LearnSmart are as effective as in-person learning. My son loves the interactive teaching style and his grades have improved significantly in just three months."</p>
+                            <div class="flex items-center">
+                                <div class="ml-4">
+                                    <h4 class="font-medium">Mrs. Kapoor</h4>
+                                    <p class="text-gray-500 text-sm">Parent of Rohan, Grade 8</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial Navigation Dots -->
+                <div class="flex justify-center space-x-2 mt-8">
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 focus:outline-none active"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 focus:outline-none"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 focus:outline-none"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 focus:outline-none"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6 text-primary">Our Pricing Plans</h2>
+            <p class="text-center text-lg mb-12 max-w-3xl mx-auto">Choose the perfect package that suits your learning needs and budget.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Basic Plan -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg border border-gray-200 transition-transform duration-300 hover:-translate-y-2" data-aos="fade-up">
+                    <div class="p-6 border-b">
+                        <h3 class="text-2xl font-bold text-primary mb-2">Basic</h3>
+                        <div class="flex items-end">
+                            <span class="text-4xl font-bold text-primary">$99</span>
+                            <span class="text-gray-500 ml-1">/ month</span>
+                        </div>
+                        <p class="text-gray-500 mt-2">Perfect for beginners</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>8 Classes per month</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Single subject</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Basic study materials</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Email support</span>
+                            </li>
+                            <li class="flex items-center text-gray-400">
+                                <i class="fas fa-times text-red-500 mr-2"></i>
+                                <span>Practice tests</span>
+                            </li>
+                            <li class="flex items-center text-gray-400">
+                                <i class="fas fa-times text-red-500 mr-2"></i>
+                                <span>1-on-1 sessions</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-gray-50">
+                        <a href="#enrollment" class="block w-full bg-primary hover:bg-blue-900 text-white text-center py-3 rounded-md transition-colors font-medium">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <!-- Standard Plan -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-xl border-2 border-secondary transform scale-105 md:scale-110 z-10 relative" data-aos="fade-up" data-aos-delay="100">
+                    <div class="absolute -top-4 right-0 left-0">
+                    </div>
+                    <div class="p-6 border-b">
+                        <h3 class="text-2xl font-bold text-primary mb-2">Standard</h3>
+                        <div class="flex items-end">
+                            <span class="text-4xl font-bold text-primary">$199</span>
+                            <span class="text-gray-500 ml-1">/ month</span>
+                        </div>
+                        <p class="text-gray-500 mt-2">Ideal for most students</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>12 Classes per month</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Two subjects</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Comprehensive study materials</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Priority email & phone support</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Monthly practice tests</span>
+                            </li>
+                            <li class="flex items-center text-gray-400">
+                                <i class="fas fa-times text-red-500 mr-2"></i>
+                                <span>1-on-1 sessions</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-gray-50">
+                        <a href="#enrollment" class="block w-full bg-secondary hover:bg-secondaryHover text-white text-center py-3 rounded-md transition-colors font-medium">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <!-- Premium Plan -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg border border-gray-200 transition-transform duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-6 border-b">
+                        <h3 class="text-2xl font-bold text-primary mb-2">Premium</h3>
+                        <div class="flex items-end">
+                            <span class="text-4xl font-bold text-primary">$299</span>
+                            <span class="text-gray-500 ml-1">/ month</span>
+                        </div>
+                        <p class="text-gray-500 mt-2">For ambitious learners</p>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>16 Classes per month</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>All subjects</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Premium study materials & resources</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>24/7 priority support</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>Weekly practice tests</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-check text-green-500 mr-2"></i>
+                                <span>2 personal 1-on-1 sessions per month</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-gray-50">
+                        <a href="#enrollment" class="block w-full bg-primary hover:bg-blue-900 text-white text-center py-3 rounded-md transition-colors font-medium">Enroll Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enrollment Form Section -->
+    <section id="enrollment" class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6 text-primary">Get Started Today</h2>
+            <p class="text-center text-lg mb-12 max-w-3xl mx-auto">Fill out the form below to enroll in a course or request a free trial class.</p>
+            
+            <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-8" data-aos="fade-up">
+                <form id="enrollment-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block mb-2 text-gray-700">Full Name <span class="text-red-500">*</span></label>
+                            <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Your Name" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block mb-2 text-gray-700">Email <span class="text-red-500">*</span></label>
+                            <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Your Email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="phone" class="block mb-2 text-gray-700">Phone Number <span class="text-red-500">*</span></label>
+                            <input type="tel" id="phone" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Your Phone Number" required>
+                        </div>
+                        <div>
+                            <label for="grade" class="block mb-2 text-gray-700">Grade/Class <span class="text-red-500">*</span></label>
+                            <select id="grade" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" required>
+                                <option value="" disabled selected>Select Grade</option>
+                                <option value="grade-6">Grade 6</option>
+                                <option value="grade-7">Grade 7</option>
+                                <option value="grade-8">Grade 8</option>
+                                <option value="grade-9">Grade 9</option>
+                                <option value="grade-10">Grade 10</option>
+                                <option value="grade-11">Grade 11</option>
+                                <option value="grade-12">Grade 12</option>
+                                <option value="competitive">Competitive Exams</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="course" class="block mb-2 text-gray-700">Course Interest <span class="text-red-500">*</span></label>
+                        <select id="course" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" required>
+                            <option value="" disabled selected>Select Course</option>
+                            <option value="mathematics">Mathematics</option>
+                            <option value="science">Science</option>
+                            <option value="english">English</option>
+                            <option value="physics">Physics</option>
+                            <option value="chemistry">Chemistry</option>
+                            <option value="competitive-exams">Competitive Exams</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="message" class="block mb-2 text-gray-700">Additional Information</label>
+                        <textarea id="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Tell us more about your learning needs..."></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="bg-secondary hover:bg-secondaryHover text-white px-10 py-3 rounded-md transition-colors font-medium text-lg">Get Free Demo Class</button>
+                    </div>
+                </form>
+                
+                <div id="form-success" class="hidden mt-6 p-4 bg-green-100 text-green-700 rounded-md text-center">
+                    Thank you for your interest! We will contact you shortly to schedule your free demo class.
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <p class="mb-4 text-gray-600">Prefer to talk to us directly?</p>
+                    <div class="flex justify-center space-x-4">
+                        <a href="tel:+918860060569" class="flex items-center bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-md transition-colors">
+                            <i class="fas fa-phone-alt mr-2"></i> Call Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-6 text-primary">Frequently Asked Questions</h2>
+            <p class="text-center text-lg mb-12 max-w-3xl mx-auto">Find answers to the most common questions about LearnSmart tutoring services.</p>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item bg-gray-50 rounded-lg overflow-hidden shadow-sm" data-aos="fade-up">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <span class="text-lg font-medium text-primary">What is the student-teacher ratio?</span>
+                        <i class="faq-icon fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">At LearnSmart, we maintain a student-teacher ratio of 6:1 in our regular classes to ensure personalized attention. For specialized courses and competitive exam preparation, we reduce this ratio to 4:1. We also offer one-on-one sessions in our premium packages.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="faq-item bg-gray-50 rounded-lg overflow-hidden shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <span class="text-lg font-medium text-primary">Do you offer online classes?</span>
+                        <i class="faq-icon fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">Yes, we offer both online and offline learning modes. Our online classes use interactive digital tools and platforms to ensure an engaging learning experience. Students can choose the mode that suits them best, and can even switch between modes if needed.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="faq-item bg-gray-50 rounded-lg overflow-hidden shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <span class="text-lg font-medium text-primary">Can I book a trial class?</span>
+                        <i class="faq-icon fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">Absolutely! We offer a free demo class for all new students. This gives you an opportunity to experience our teaching methodology and interact with our tutors before making a commitment. You can book a trial class through the enrollment form on our website.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="faq-item bg-gray-50 rounded-lg overflow-hidden shadow-sm" data-aos="fade-up" data-aos-delay="300">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <span class="text-lg font-medium text-primary">How are the classes scheduled?</span>
+                        <i class="faq-icon fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">Classes are scheduled based on mutual convenience of students and teachers. We typically offer weekday evening sessions and weekend morning and afternoon slots. Once enrolled, you can choose the timings that work best for you from the available options.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 5 -->
+                <div class="faq-item bg-gray-50 rounded-lg overflow-hidden shadow-sm" data-aos="fade-up" data-aos-delay="400">
+                    <button class="faq-question w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <span class="text-lg font-medium text-primary">What materials are provided?</span>
+                        <i class="faq-icon fas fa-chevron-down text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600">All students receive comprehensive study materials including textbooks, practice workbooks, digital resources, and access to our online learning portal. Premium package students also receive additional resources like video lectures, advanced problem sets, and specialized exam preparation materials.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section / Footer -->
+    <section id="contact" class="pt-20 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div data-aos="fade-right">
+                    <h2 class="text-3xl font-bold mb-6">Contact Us</h2>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-secondary mt-1 mr-3 text-lg"></i>
+                            <p>A/103, Paschim Vihar, New Delhi</p>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone-alt text-secondary mr-3 text-lg"></i>
+                            <p>+91 8860060569</p>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-secondary mr-3 text-lg"></i>
+                            <p>info@learnsmart.edu</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold mb-4">Newsletter</h3>
+                        <form class="flex">
+                            <input type="email" placeholder="Your email address" class="flex-grow px-4 py-2 rounded-l-md text-gray-800 focus:outline-none">
+                            <button type="submit" class="bg-secondary hover:bg-secondaryHover text-white px-4 py-2 rounded-r-md transition-colors font-medium">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="h-96 rounded-lg overflow-hidden" data-aos="fade-left">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.589041403858!2d77.08125907532708!3d28.66965307565105!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d03c34fb126e3%3A0x81a31d31a51cae08!2sA%2F103%2C%20Paschim%20Vihar%2C%20New%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1698765432107!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        class="w-full h-full">
+                    </iframe>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="py-6 text-center border-t border-blue-800" data-aos="fade-up">
+                <p>&copy; 2025 LearnSmart. All rights reserved.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back To Top Button -->
+    <button id="back-to-top" class="back-to-top fixed bottom-6 right-6 bg-secondary hover:bg-secondaryHover text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all z-50">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- AOS - Animate On Scroll Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script id="app-script">
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('navbar-fixed');
+            } else {
+                navbar.classList.remove('navbar-fixed');
+            }
+            
+            // Back to top button visibility
+            const backToTopButton = document.getElementById('back-to-top');
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // FAQ accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                
+                faqItem.classList.toggle('active');
+                
+                // Close other FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.classList.remove('active');
+                    }
+                });
+            });
+        });
+        
+        // Back to top button functionality
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Testimonial carousel functionality
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+        const testimonialSlider = document.querySelector('.testimonial-slider');
+        const testimonialItems = document.querySelectorAll('.testimonial-item');
+        let currentTestimonial = 0;
+        
+        function showTestimonial(index) {
+            // Update slider position
+            const slideWidth = testimonialItems[0].offsetWidth;
+            testimonialSlider.style.transform = `translateX(-${slideWidth * index}px)`;
+            
+            // Update active dot
+            testimonialDots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('bg-secondary');
+                    dot.classList.remove('bg-gray-300');
+                } else {
+                    dot.classList.add('bg-gray-300');
+                    dot.classList.remove('bg-secondary');
+                }
+            });
+            
+            currentTestimonial = index;
+        }
+        
+        // Set up testimonial dots click handlers
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showTestimonial(index);
+            });
+        });
+        
+        // Initialize the first testimonial
+        showTestimonial(0);
+        
+        // Form submission handler
+        const enrollmentForm = document.getElementById('enrollment-form');
+        const formSuccess = document.getElementById('form-success');
+        
+        if (enrollmentForm) {
+            enrollmentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Form validation
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const grade = document.getElementById('grade').value;
+                const course = document.getElementById('course').value;
+                
+                if (!name || !email || !phone || !grade || !course) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                // Email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    alert('Please enter a valid email address');
+                    return;
+                }
+                
+                // Phone validation - simple check for length
+                if (phone.length < 10) {
+                    alert('Please enter a valid phone number');
+                    return;
+                }
+                
+                // Save form data to localStorage
+                const formData = {
+                    name,
+                    email,
+                    phone,
+                    grade,
+                    course,
+                    message: document.getElementById('message').value,
+                    date: new Date().toISOString()
+                };
+                
+                // Store in localStorage
+                const storedEnrollments = JSON.parse(localStorage.getItem('enrollments') || '[]');
+                storedEnrollments.push(formData);
+                localStorage.setItem('enrollments', JSON.stringify(storedEnrollments));
+                
+                // Show success message
+                enrollmentForm.reset();
+                formSuccess.classList.remove('hidden');
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    formSuccess.classList.add('hidden');
+                }, 5000);
+            });
+        }
+    </script>
+</body>
+</html>
